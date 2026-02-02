@@ -1,6 +1,7 @@
 import express from 'express'
 import cors from 'cors'
 import movies from './movies.json' with { type: 'json' }
+import crypto from 'node:crypto'
 
 
 const app = express()
@@ -35,6 +36,27 @@ app.get('/movies/:id', (req, res) => {
 })
 
 
+
+//Crear metodo POST para añadir peliculas
+app.post('/movies', (req, res) => {
+    console.log(req.body)
+    const {
+        title, year, director, duration, poster, genre, rate
+    } = req.body
+    const newMovie = {
+        id: crypto.randomUUID(),
+        title,
+        year,
+        director,
+        duration,
+        poster,
+        genre,
+        rate
+    }
+    movies.push(newMovie)
+    res.send("Movie added successfully")
+    res.status(201).json(newMovie)
+})
 
 const PORT = 1234
 app.listen(PORT, () => {
